@@ -1,0 +1,635 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>شهادة مخالصة سداد نسبة العمالة غير المنتظمة</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/qrcodejs/qrcode.min.js"></script>
+
+<style>
+*{box-sizing:border-box}
+
+@page{
+    size:letter portrait;
+    margin:0;
+}
+
+html,body{
+    margin:0;
+    padding:0;
+    background:#e9e9e9;
+    color:#111;
+    font-family:"Noto Naskh Arabic","Traditional Arabic",serif;
+}
+
+.sheet{
+    width:215.9mm;
+    height:279.4mm;
+    margin:15px auto;
+    background:#fff;
+    position:relative;
+    overflow:hidden;
+    direction:rtl;
+    box-shadow:0 0 10px #bbb;
+}
+
+.t{
+    position:absolute;
+    font-size:12.5px;
+    line-height:1.5;
+    font-weight:500;
+    white-space:nowrap;
+}
+
+.bold{font-weight:700}
+.center{text-align:center}
+.right{text-align:right}
+.left{text-align:left}
+
+/* الشعار والكيو آر */
+.logo{
+    position:absolute;
+    left:91.5mm;
+    top:17.3mm;
+    width:33mm;
+    height:32.5mm;
+    object-fit:contain;
+}
+
+.qr{
+    position:absolute;
+    left:26.4mm;
+    top:18.8mm;
+    width:29mm;
+    height:29mm;
+}
+
+.qr img,.qr canvas{
+    width:29mm!important;
+    height:29mm!important;
+}
+
+.directorate{
+    left:166mm;
+    top:18.5mm;
+    width:39mm;
+    font-size:15px;
+    font-weight:700;
+    text-align:center;
+}
+
+/* العنوان */
+.title{
+    left:55mm;
+    top:53.5mm;
+    width:106mm;
+    font-size:17px;
+    font-weight:700;
+    text-align:center;
+}
+
+/* معلومات أعلى الصفحة */
+.local{
+    left:101mm;
+    top:66.5mm;
+    width:45mm;
+    text-align:center;
+}
+
+.authority{
+    left:168mm;
+    top:66.5mm;
+    width:37mm;
+    text-align:center;
+}
+
+/* المقدمة */
+.intro{
+    left:14mm;
+    top:75.5mm;
+    width:191mm;
+    white-space:normal;
+    text-align:justify;
+    font-size:12.5px;
+    line-height:1.65;
+}
+
+/* بيانات العملية */
+.party-label{
+    right:8mm;
+    top:89.5mm;
+    width:65mm;
+    text-align:right;
+}
+
+.party-value{
+    left:85mm;
+    top:89.5mm;
+    width:45mm;
+    text-align:center;
+}
+
+.operation-label{
+    right:8mm;
+    top:98mm;
+    width:45mm;
+}
+
+.operation-value{
+    left:84mm;
+    top:98mm;
+    width:60mm;
+    text-align:center;
+}
+
+.contract-label{
+    right:8mm;
+    top:106.5mm;
+    width:30mm;
+}
+
+.contract-value{
+    left:43mm;
+    top:106.5mm;
+    width:35mm;
+    text-align:center;
+}
+
+.total-label{
+    left:132mm;
+    top:106.5mm;
+    width:35mm;
+    text-align:center;
+}
+
+.total-value{
+    left:132mm;
+    top:115mm;
+    width:35mm;
+    text-align:center;
+}
+
+.extract-label{
+    right:8mm;
+    top:115mm;
+    width:30mm;
+}
+
+.extract-number{
+    left:43mm;
+    top:115mm;
+    width:35mm;
+    text-align:center;
+}
+
+.extract-value-label{
+    left:96mm;
+    top:115mm;
+    width:20mm;
+    text-align:center;
+}
+
+.extract-value{
+    left:47mm;
+    top:115mm;
+    width:24mm;
+    text-align:center;
+    border:1px solid #222;
+    line-height:1.4;
+}
+
+.invoice-label{
+    right:8mm;
+    top:123.5mm;
+    width:48mm;
+}
+
+.invoice-value{
+    left:148mm;
+    top:123.5mm;
+    width:20mm;
+    text-align:center;
+}
+
+/* نوع المخالصة والفترة */
+.clearance-label{
+    right:8mm;
+    top:132mm;
+    width:30mm;
+}
+
+.clearance-value{
+    right:43mm;
+    top:132mm;
+    width:27mm;
+    text-align:center;
+}
+
+.period-label{
+    left:87mm;
+    top:132mm;
+    width:25mm;
+    text-align:center;
+}
+
+.period-from{
+    left:115mm;
+    top:132mm;
+    width:35mm;
+    text-align:center;
+}
+
+.period-to-label{
+    left:73mm;
+    top:132mm;
+    width:12mm;
+    text-align:center;
+}
+
+.period-to{
+    left:26mm;
+    top:132mm;
+    width:38mm;
+    text-align:center;
+}
+
+/* الخط الفاصل */
+.separator{
+    position:absolute;
+    left:12mm;
+    top:140.3mm;
+    width:192mm;
+    border-top:1px solid #aaa;
+}
+
+/* فقرة السداد */
+.payment-text{
+    left:14mm;
+    top:149mm;
+    width:191mm;
+    white-space:normal;
+    text-align:right;
+    font-size:12.5px;
+    line-height:1.7;
+}
+
+/* الإيصال والحساب */
+.receipt-label{
+    right:8mm;
+    top:164mm;
+    width:24mm;
+}
+
+.receipt-value{
+    left:118mm;
+    top:164mm;
+    width:42mm;
+    text-align:center;
+}
+
+.account-label{
+    left:70mm;
+    top:164mm;
+    width:54mm;
+    text-align:center;
+}
+
+.account-value{
+    left:24mm;
+    top:164mm;
+    width:43mm;
+    text-align:center;
+}
+
+/* المبلغ */
+.amount-label{
+    right:8mm;
+    top:172mm;
+    width:25mm;
+}
+
+.amount{
+    right:39mm;
+    top:172mm;
+    min-width:9mm;
+    text-align:center;
+    border:1px solid #222;
+    padding:0 2px;
+}
+
+.amount-words{
+    left:48mm;
+    top:172mm;
+    width:65mm;
+    text-align:center;
+    border:1px solid #222;
+    padding:0 2px;
+    font-size:11.5px;
+}
+
+/* الملاحظة */
+.notes-label{
+    right:8mm;
+    top:181mm;
+    width:25mm;
+}
+
+.notes{
+    left:58mm;
+    top:181mm;
+    width:19mm;
+    text-align:center;
+    border:1px solid #222;
+    padding:0 2px;
+}
+
+/* الفقرة الختامية */
+.final-text{
+    left:14mm;
+    top:190mm;
+    width:191mm;
+    text-align:right;
+    white-space:normal;
+}
+
+/* بيانات الاعتماد */
+.operation-code-label{
+    right:8mm;
+    top:199mm;
+    width:34mm;
+}
+
+.operation-code{
+    right:43mm;
+    top:199mm;
+    width:28mm;
+    text-align:center;
+}
+
+.clearance-number-label{
+    right:77mm;
+    top:199mm;
+    width:29mm;
+    text-align:center;
+}
+
+.clearance-number{
+    left:91mm;
+    top:199mm;
+    width:32mm;
+    text-align:center;
+}
+
+.password-label{
+    left:60mm;
+    top:199mm;
+    width:27mm;
+    text-align:center;
+}
+
+.password{
+    left:24mm;
+    top:199mm;
+    width:35mm;
+    text-align:center;
+}
+
+.approval-label{
+    right:8mm;
+    top:208mm;
+    width:49mm;
+}
+
+.approval-date{
+    left:123mm;
+    top:208mm;
+    width:35mm;
+    text-align:center;
+}
+
+/* التذييل */
+.footer-text{
+    left:14mm;
+    top:217mm;
+    width:191mm;
+    text-align:right;
+    white-space:normal;
+    font-size:12.5px;
+}
+
+.website{
+    left:14mm;
+    top:227mm;
+    width:191mm;
+    direction:ltr;
+    text-align:right;
+    font-family:Arial,sans-serif;
+    font-size:13px;
+}
+
+.website a{
+    color:#111;
+    text-decoration:none;
+}
+
+.print-button{
+    display:block;
+    margin:20px auto;
+    padding:12px 30px;
+    background:#0b5ed7;
+    color:white;
+    border:0;
+    border-radius:5px;
+    cursor:pointer;
+    font-family:inherit;
+    font-size:15px;
+}
+
+@media print{
+    html,body{
+        width:215.9mm;
+        height:279.4mm;
+        margin:0!important;
+        padding:0!important;
+        background:#fff!important;
+    }
+
+    .sheet{
+        width:215.9mm;
+        height:279.4mm;
+        margin:0!important;
+        box-shadow:none!important;
+        overflow:hidden!important;
+    }
+
+    .print-button{display:none!important}
+
+    *{
+        -webkit-print-color-adjust:exact!important;
+        print-color-adjust:exact!important;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="sheet">
+
+    <img class="logo" src="../images/وزارة_العمل.png" alt="وزارة العمل">
+    <div class="qr" id="qrcode"></div>
+
+    <div class="t directorate">مديرية عمل الغربية</div>
+
+    <div class="t title">
+        شهادة مخالصة سداد نسبة العمالة غير المنتظمة
+    </div>
+
+    <div class="t local" id="localUnit">الوحدة المحلية بالسنطة</div>
+    <div class="t authority">السادة جهة الاسناد</div>
+
+    <div class="t intro">
+        أعمالاً لأحكام المادة (26) من قانون العمل الصادر بالقانون رقم
+        12 لسنة 2003 وتنفيذاً للقرار الوزاري رقم 168 لسنة 2007
+        والمعدل بالقرار الوزاري 162 لسنة 2019 تشهد إدارة العمالة
+        غير المنتظمة بمديرية عمل الغربية.
+    </div>
+
+    <div class="t party-label">إيماء إلى الطلب المقدم من جهة التنفيذ</div>
+    <div class="t party-value" id="executingParty"></div>
+
+    <div class="t operation-label">والمسند إليها عملية</div>
+    <div class="t operation-value" id="operationDesc"></div>
+
+    <div class="t contract-label">عقد رقم</div>
+    <div class="t contract-value" id="contractNumber"></div>
+
+    <div class="t total-label">بقيمة إجمالية</div>
+    <div class="t total-value" id="totalValue"></div>
+
+    <div class="t extract-label">عن مستخلص</div>
+    <div class="t extract-number" id="extractNumber"></div>
+    <div class="t extract-value-label">بقيمة</div>
+    <div class="t extract-value" id="extractValue"></div>
+
+    <div class="t invoice-label">عن جاري من أو فواتير</div>
+    <div class="t invoice-value" id="invoicesValue"></div>
+
+    <div class="t clearance-label">نوع المخالصة</div>
+    <div class="t clearance-value" id="clearanceType"></div>
+    <div class="t period-label">في مدة من</div>
+    <div class="t period-from" id="periodFrom"></div>
+    <div class="t period-to-label">إلى</div>
+    <div class="t period-to" id="periodTo"></div>
+
+    <div class="separator"></div>
+
+    <div class="t payment-text">
+        وقد قامت بسداد النسبة القانونية لإدارة تشغيل ورعاية وحماية العمالة غير المنتظمة بمديرية عمل الغربية
+    </div>
+
+    <div class="t receipt-label">بإيصال رقم</div>
+    <div class="t receipt-value" id="receiptNumber"></div>
+
+    <div class="t account-label">بحساب البريد المصري رقم</div>
+    <div class="t account-value" id="postAccount"></div>
+
+    <div class="t amount-label">مبلغ وقدره</div>
+    <div class="t amount" id="amount"></div>
+    <div class="t amount-words" id="amountWords"></div>
+
+    <div class="t notes-label">ملحوظة</div>
+    <div class="t notes" id="notes"></div>
+
+    <div class="t final-text">
+        وبذلك لا يوجد مانع من صرف مستحقاته في نطاق البيانات المشار إليها بعالية
+    </div>
+
+    <div class="t operation-code-label">كود العملية بالوزارة</div>
+    <div class="t operation-code" id="operationCode"></div>
+
+    <div class="t clearance-number-label">رقم المخالصة</div>
+    <div class="t clearance-number" id="clearanceNumber"></div>
+
+    <div class="t password-label">كلمة المرور</div>
+    <div class="t password" id="password"></div>
+
+    <div class="t approval-label">تم اعتماد المخالصة في تاريخ</div>
+    <div class="t approval-date" id="approvalDate"></div>
+
+    <div class="t footer-text">
+        يمكنك الاستعلام عن المخالصة عن طريق المسح على الكيو آر كود أو من رقم المخالصة وكلمة المرور من خلال الموقع
+    </div>
+
+    <div class="t website">
+        <a id="websiteLink" href="https://informmanpower.com/documents/ahmed_mohamed.html">
+        </a>
+    </div>
+
+</div>
+
+<button class="print-button" onclick="window.print()">طباعة المستند</button>
+
+<script>
+const documentData = {
+    executingParty:"محمد احمد عرس",
+    operationDesc:"انشاء ارضي و6 متكرر وخدمات",
+    contractNumber:"",
+    totalValue:"16835540",
+    extractNumber:"1",
+    extractValue:"249000",
+    invoicesValue:"1",
+    clearanceType:"ختامي",
+    periodFrom:"2026-12-13",
+    periodTo:"2027-06-14",
+    receiptNumber:"20261213017828",
+    postAccount:"0800113000775818",
+    amount:"1180",
+    amountWords:"فقط ألف و مائة و ثمانون جنيها مصري لا غير",
+    notes:"تم سداد المبلغ",
+    operationCode:"549684",
+    clearanceNumber:"16835540",
+    password:"b9fc496d2e",
+    approvalDate:"2026-12-20",
+    websiteUrl:"https://inform.manpower.gov.eg"
+};
+
+function populateDocument(data){
+    Object.keys(data).forEach(function(key){
+        const el=document.getElementById(key);
+        if(el && key!=="websiteUrl"){
+            el.textContent=data[key] ?? "";
+        }
+    });
+
+    const link=document.getElementById("websiteLink");
+    link.href=data.websiteUrl;
+    link.textContent=data.websiteUrl;
+
+    const qr=document.getElementById("qrcode");
+    qr.innerHTML="";
+
+    if(window.QRCode){
+        new QRCode(qr,{
+            text:data.websiteUrl,
+            width:140,
+            height:140,
+            colorDark:"#000000",
+            colorLight:"#ffffff",
+            correctLevel:QRCode.CorrectLevel.H
+        });
+    }
+}
+
+document.addEventListener("DOMContentLoaded",function(){
+    populateDocument(documentData);
+});
+</script>
+
+</body>
+</html>
